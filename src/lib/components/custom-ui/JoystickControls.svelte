@@ -15,8 +15,14 @@
 	import Label from '../ui/label/label.svelte';
 	import { onMount } from 'svelte';
 	import Separator from '../ui/separator/separator.svelte';
+	/**
+	 * Properties interface for the JoystickControls component
+	 * @interface Props
+	 */
 	interface Props {
+		/** The FakeDensityMatrix object to control */
 		DM: FakeDensityMatrix;
+		/** Whether joystick mode is active (enables keyboard controls) */
 		joystickMode: boolean;
 	}
 
@@ -32,6 +38,10 @@
 	let rafScheduled = false;
 	let rafId: number | null = null;
 
+	/**
+	 * Schedules a batched update using requestAnimationFrame to improve performance
+	 * during rapid mouse/touch movements
+	 */
 	function scheduleApply() {
 	    if (rafScheduled) return;
 	    rafScheduled = true;
@@ -47,7 +57,11 @@
 	    });
 	}
 
-	// replace moveDrag with incremental accumulation + RAF scheduling
+	/**
+	 * Handles drag movement by accumulating deltas and scheduling RAF updates
+	 * @param {number} x - Current X coordinate
+	 * @param {number} y - Current Y coordinate
+	 */
 	function moveDrag(x: number, y: number) {
 	    if (!isDragging) return;
 	    // accumulate incremental deltas, update last positions for next event
@@ -60,6 +74,9 @@
 	    scheduleApply();
 	}
 
+	/**
+	 * Ends the drag operation, cleans up listeners and applies any pending changes
+	 */
 	function endDrag() {
 	    isDragging = false;
 	    // flush pending and cancel RAF
@@ -81,7 +98,10 @@
 	    window.removeEventListener('touchend', onWindowTouchEnd);
 	}
 
-	// mouse handlers (wrap the unified functions)
+	/**
+	 * Handles mouse down events to initiate dragging (left button only)
+	 * @param {MouseEvent} e - The mouse event
+	 */
 	function handleMouseDown(e: MouseEvent) {
 		// left button only
 		if (e.button !== 0) return;
@@ -96,7 +116,10 @@
 		endDrag();
 	}
 
-	// touch handlers
+	/**
+	 * Handles touch start events to initiate dragging
+	 * @param {TouchEvent} e - The touch event
+	 */
 	function handleTouchStart(e: TouchEvent) {
 		if (!e.touches || e.touches.length === 0) return;
 		// prevent scrolling while interacting
@@ -127,11 +150,19 @@
 		endDrag();
 	}
 
+	/**
+	 * Handles wheel/scroll events to adjust the vector length
+	 * @param {WheelEvent} e - The wheel event
+	 */
 	function handleScroll(e: WheelEvent) {
 		const lengthStep = 0.01;
 		DM.length += -Math.sign(e.deltaY) * lengthStep;
 	}
 
+	/**
+	 * Handles keyboard events for controlling the sphere when joystick mode is enabled
+	 * @param {KeyboardEvent} e - The keyboard event
+	 */
 	function handleKeys(e: KeyboardEvent) {
 		if (!joystickMode) return;
 
@@ -182,7 +213,11 @@
 	});
 	document.addEventListener('keydown', handleKeys);
 
-	// helper used elsewhere in file (kept, no change)
+	/**
+	 * Applies accumulated mouse/touch movement deltas to update the sphere's angles
+	 * @param {number} dx - Horizontal movement delta
+	 * @param {number} dy - Vertical movement delta
+	 */
 	function applyDelta(dx: number, dy: number) {
 	    const thetaStep = 0.01;
 	    const phiStep = 0.01;
@@ -190,6 +225,11 @@
 	    DM.phi = (DM.phi + dx * phiStep) % (2 * Math.PI);
 	}
 
+	/**
+	 * Initiates drag operation and sets up global event listeners
+	 * @param {number} x - Initial X coordinate
+	 * @param {number} y - Initial Y coordinate
+	 */
 	function startDrag(x: number, y: number) {
     // initialize dragging state and RAF batching
     isDragging = true;

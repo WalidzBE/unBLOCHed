@@ -8,10 +8,18 @@
 	};
 	marked.use(markedKatex(markedKatexOptions));
     
+    /**
+     * Properties interface for the ErrorPopover component
+     * @interface Props
+     */
     interface Props {
+        /** Whether the popover is currently open */
         isOpen: boolean;
+        /** Snippet for the trigger element */
         trigger: Snippet;
+        /** Content to display in the error popover (supports markdown) */
         popoverContent: string|null;
+        /** Whether the popover can be dismissed by user interaction */
 		dismissable?: boolean;
     }
 

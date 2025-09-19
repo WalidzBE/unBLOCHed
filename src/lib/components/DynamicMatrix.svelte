@@ -14,10 +14,18 @@
     import { marked } from 'marked';
     import markedKatex from 'marked-katex-extension';
 	import ErrorPopover from "./custom-ui/ErrorPopover.svelte";
+	/**
+	 * Properties interface for the DynamicMatrix component
+	 * @interface Props
+	 */
 	interface Props {
+        /** The FancyMatrix object to be displayed and edited */
         FM: FancyMatrix;
+        /** Whether changes should be applied immediately without user confirmation */
         instantUpdate: boolean;
+        /** Callback function triggered when the matrix changes */
         onChangeCallback?: (FM:FancyMatrix, oldFM: FancyMatrix, args:any) => void;
+        /** Additional arguments passed to the onChangeCallback function */
         onChangeArguments?: any;
 	}
 
@@ -49,11 +57,13 @@
     
     /**
      * Given a properly shaped mathfield, it returns a list with a 2x2 matrix
-     * of strings containing the latex entries of the matrix, followd by a string
+     * of strings containing the latex entries of the matrix, followed by a string
      * containing the multiplier of the matrix.
      * mf.value must have the following format:
      * ${FM.label} = \\placeholder[mult]{${m}}\\begin{bmatrix}\\placeholder[m00]{${a}} & \\placeholder[m01]{${b}}\\\\ \\placeholder[m10]{${c}} & \\placeholder[m11]{${d}\\end{bmatrix}
      * where `m` is the multiplier of the matrix and `a,b,c,d` are the entries
+     * @param {MathfieldElement} mf - The mathfield element containing the matrix
+     * @returns {[string[][], string]} A tuple containing the 2x2 matrix of strings and the multiplier string
     */
     function parseMatrixField(mf: MathfieldElement): [string[][], string] {
         let matrix: string[][] = []
@@ -68,7 +78,10 @@
         return [matrix, mult]
     }
     /**
-     * This function is run as soon as the element is loaded and sets up the reactivity of the element
+     * This function is run as soon as the element is loaded and sets up the reactivity of the element.
+     * It configures the mathfield element, sets up event listeners, and manages state synchronization.
+     * @param {Element} element - The mathfield element to attach to
+     * @returns {() => void} Cleanup function
     */
 	const mfAttachment: Attachment = (element) => {
 		let mf = element as MathfieldElement;

@@ -13,13 +13,24 @@
 	};
 	marked.use(markedKatex(markedKatexOptions));
 
+	/**
+	 * Properties interface for the ApplyGateButton component
+	 * @interface Props
+	 */
 	interface Props {
+		/** The density matrix to apply the gate to */
 		DM: DensityMatrix;
+		/** History object to track gate applications */
 		history: BlochHistory;
+		/** The gate matrix to apply */
 		gate: GateMatrix;
+		/** Whether the button is disabled */
 		disabled: boolean;
+		/** Canvas container for visual feedback animation */
 		canvasContainer: HTMLDivElement;
+		/** Whether this is a secondary button (affects styling) */
 		secondaryButton?: boolean;
+		/** Button size variant */
 		size: 'default' | 'small';
 	}
 	let {

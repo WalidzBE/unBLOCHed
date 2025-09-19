@@ -9,10 +9,18 @@
 	};
 	marked.use(markedKatex(markedKatexOptions));
 
+	/**
+	 * Properties interface for the CustomToast component
+	 * @interface Props
+	 */
 	interface Props {
+		/** Toast title (can be string with markdown or Snippet) */
 		title?: string | Snippet;
+		/** Toast description (can be string with markdown or Snippet) */
 		description?: string | Snippet;
+		/** Action button text or content */
 		action?: string | Snippet;
+		/** Callback function when action button is clicked */
 		actionCallback?: () => void;
 	}
 

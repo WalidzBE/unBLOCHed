@@ -1,0 +1,71 @@
+name: 📚 Documentation Generation
+
+on:
+  push:
+    branches: [main, jsdocs]
+    paths:
+      - 'src/lib/components/**/*.ts'
+      - 'src/lib/components/**/*.svelte'
+      - 'typedoc.json'
+      - 'package.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/lib/components/**/*.ts'
+      - 'src/lib/components/**/*.svelte'
+      - 'typedoc.json'
+
+jobs:
+  generate-docs:
+    name: 🔨 Generate Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: latest
+
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'pnpm'
+
+      - name: 📋 Install dependencies
+        run: pnpm install
+
+      - name: 📚 Generate TypeDoc documentation
+        run: pnpm docs:generate
+
+      - name: 📊 Generate JSDoc comparison demo
+        run: pnpm jsdoc:demo
+
+      - name: 📈 Check documentation stats
+        run: |
+          echo "📈 TypeDoc Documentation stats:"
+          find docs -name "*.md" | wc -l | xargs echo "TypeDoc markdown files:"
+          ls -la docs/
+          echo ""
+          echo "📊 JSDoc Demo stats:"
+          ls -la docs-jsdoc/
+          echo ""
+          echo "🎯 Recommendation: TypeDoc is the preferred system for this TypeScript project"
+
+      - name: 🚀 Deploy to GitHub Pages (main branch only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          destination_dir: docs
+
+      - name: 💾 Upload documentation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation
+          path: docs/
+          retention-days: 30

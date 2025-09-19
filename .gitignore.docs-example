@@ -1,0 +1,6 @@
+# Optional: Add this line to .gitignore if you don't want to commit generated docs
+# (Remove the # to activate)
+# docs/
+
+# Keep this if you want to commit generated documentation for GitHub Pages
+# (This is the default setup)

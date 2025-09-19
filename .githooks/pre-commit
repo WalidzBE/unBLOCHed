@@ -1,0 +1,47 @@
+#!/bin/sh
+# Git hook to automatically update documentation when relevant files change
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+echo "${YELLOW}🔍 Checking for changes in documented files...${NC}"
+
+# Check if any documented files have been staged for commit
+DOC_FILES_CHANGED=$(git diff --cached --name-only | grep -E '\.(ts|svelte)$' | grep -E 'src/lib/components/(custom-ui|tutorial|Model|BlochHistory)')
+
+if [ -n "$DOC_FILES_CHANGED" ]; then
+    echo "${YELLOW}📝 Documentation source files changed:${NC}"
+    echo "$DOC_FILES_CHANGED"
+    
+    echo "${YELLOW}🔨 Generating updated TypeDoc documentation...${NC}"
+    
+    # Generate TypeDoc documentation
+    npm run docs:generate > /dev/null 2>&1
+    
+    if [ $? -eq 0 ]; then
+        echo "${GREEN}✅ TypeDoc documentation updated successfully${NC}"
+        
+        # Add the updated docs to the commit
+        git add docs/
+        
+        echo "${GREEN}📚 TypeDoc documentation changes staged for commit${NC}"
+        
+        # Also update JSDoc comparison demo
+        echo "${BLUE}📊 Updating JSDoc comparison demo...${NC}"
+        npm run jsdoc:demo > /dev/null 2>&1
+        git add docs-jsdoc/
+        
+    else
+        echo "${RED}❌ Documentation generation failed${NC}"
+        echo "${YELLOW}💡 You can still commit, but documentation may be out of date${NC}"
+        echo "${YELLOW}   Run 'npm run docs:generate' manually to check for issues${NC}"
+    fi
+else
+    echo "${GREEN}✅ No documentation updates needed${NC}"
+fi
+
+exit 0

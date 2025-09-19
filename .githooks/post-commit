@@ -1,0 +1,17 @@
+#!/bin/sh
+# Git hook to notify about documentation updates after commit
+
+# Colors for output
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Check if docs were updated in the last commit
+DOCS_UPDATED=$(git diff --name-only HEAD~1 HEAD | grep -q "^docs/" && echo "yes" || echo "no")
+
+if [ "$DOCS_UPDATED" = "yes" ]; then
+    echo "${GREEN}📚 Documentation was updated in this commit!${NC}"
+    echo "${BLUE}💡 View the updated docs:${NC}"
+    echo "   - Local: npm run docs:serve"
+    echo "   - Files: ./docs/README.md"
+fi

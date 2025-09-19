@@ -9,13 +9,24 @@
 	};
 	marked.use(markedKatex(markedKatexOptions));
 
+	/**
+	 * Properties interface for the LatexButton component
+	 * @interface Props
+	 */
 	interface Props {
+		/** Click handler function */
 		onclick: (arg: any) => void;
+		/** LaTeX label to display on the button */
 		label: string;
+		/** Whether the button is disabled */
 		disabled: boolean;
+		/** Button style variant */
 		variant?: ButtonVariant;
+		/** Whether to show tooltip */
 		tooltip?: boolean;
+		/** Border radius style */
 		round?: 'none' | 'left' | 'right' | 'full';
+		/** Button size */
 		size?: 'default' | 'small';
 	}
 	let {

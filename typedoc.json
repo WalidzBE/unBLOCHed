@@ -1,0 +1,46 @@
+{
+	"$schema": "https://typedoc.org/schema.json",
+	"name": "unBLOCHed Documentation",
+	"entryPoints": [
+		"src/lib/components/Model.svelte.ts",
+		"src/lib/components/BlochHistory.svelte.ts",
+		"src/lib/components/custom-ui/Buttons/buttonUtility.ts",
+		"src/lib/components/tutorial/tutorialUtils.ts"
+	],
+	"out": "docs",
+	"plugin": ["typedoc-plugin-markdown"],
+	"theme": "markdown",
+	"readme": "readme.md",
+	"includeVersion": true,
+	"excludePrivate": true,
+	"excludeProtected": true,
+	"excludeExternals": true,
+	"excludeNotDocumented": false,
+	"validation": {
+		"notExported": false,
+		"invalidLink": false,
+		"notDocumented": false
+	},
+	"categorizeByGroup": true,
+	"defaultCategory": "Other",
+	"categoryOrder": ["Components", "Custom UI", "Utilities", "*"],
+	"sort": ["source-order"],
+	"searchInComments": true,
+	"searchInDocuments": true,
+	"cleanOutputDir": true,
+	"treatWarningsAsErrors": false,
+	"treatValidationWarningsAsErrors": false,
+	"skipErrorChecking": true,
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": false,
+		"declaration": true,
+		"esModuleInterop": true,
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"strict": false,
+		"target": "ES2022",
+		"useDefineForClassFields": true
+	}
+}
